@@ -5,7 +5,9 @@ Static site that displays a gallery of **before / after image pairs** with an in
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/guillaumejay/pairs2web)
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/guillaumejay/pairs2web)
 
-One click to fork + deploy on either platform.
+One click to clone the repo into your GitHub account and deploy it on either platform.
+
+> The deploy buttons above create a **new, standalone repo** on your GitHub account (not a GitHub fork — no upstream link, no "Sync fork" button). If you want to keep pulling future improvements from this repo, use the **Fork** button at the top of the GitHub page instead, then connect that fork to Vercel/Cloudflare manually.
 
 ## How it works
 
@@ -41,7 +43,18 @@ before_label: Before
 after_label: After
 ```
 
-All fields are optional. If `title` is missing, the folder name is used (de-slugified). Default labels are "Before" and "After".
+All fields are optional. If `title` is missing, the folder name is used (de-slugified). Default labels are "Before" and "After". `date` is omitted from the manifest (and from the page) when not set.
+
+### Site intro (optional)
+
+Drop a `pairs/intro.html` file to display an introduction block at the top of the gallery (above the first pair). Its content is embedded as-is into `pairs.json` and rendered as raw HTML, so you can use links, paragraphs, lists, etc.:
+
+```html
+<p>A small selection of recent restorations and reworks.</p>
+<p>Drag the slider on each image to compare. <a href="https://example.com">More on my site →</a></p>
+```
+
+Since the HTML is injected via `innerHTML`, only put content you trust there (it's your own build, so this is normally fine — just don't accept untrusted PRs that touch this file without reviewing).
 
 ### Ordering
 
@@ -104,6 +117,7 @@ npm run serve
 ```
 .
 ├── pairs/              # ← drop your pairs here (this is the only thing you edit)
+│   ├── intro.html      # optional site-level intro (HTML)
 │   ├── 01-demo-paris/
 │   │   ├── before.jpg
 │   │   ├── after.jpg
