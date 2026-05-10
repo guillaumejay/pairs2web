@@ -2,8 +2,8 @@
 
 Static site that displays a gallery of **before / after image pairs** with an interactive draggable slider. Drop folders in `pairs/`, push, done. Deployable as-is on **Vercel** or **Cloudflare Pages**.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/YOUR_USERNAME/pairs2web)
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/YOUR_USERNAME/pairs2web)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/guillaumejay/pairs2web)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/guillaumejay/pairs2web)
 
 One click to fork + deploy on either platform.
 
